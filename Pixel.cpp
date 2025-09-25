@@ -1,0 +1,66 @@
+#include <iostream>
+class Pixel {
+    private:
+        int r = 0;
+        int g = 0;
+        int b = 0;
+    public:
+    //constructeur par default
+        Pixel() : r(0),g(0),b(0) {}
+
+        int get_r(){
+            return r;
+        };
+
+        int get_g(){
+            return g;
+        };
+
+        int get_b(){
+            return b;
+        };
+
+        void set_r(int val){
+            r = val;
+        };
+
+        void set_g(int val){
+            g = val;
+        };
+
+        void set_b(int val){
+            b = val;
+        };
+};
+
+class Image{
+    private:
+        int longeur = 10;
+        int hauteur = 10;
+        Pixel** tab;
+
+    public:
+        Image(int l , int h ) : longeur(l),hauteur(h){
+            tab = new Pixel*[longeur];
+            for (int i = 0 ; i < longeur ; i++){
+                tab[i] = new Pixel[largeur];
+            }
+        }
+
+}
+
+int main(int argc, const char * argv[]){
+    Pixel p = Pixel();
+    std::cout << "Pixel::Pixel() " << p.get_r() << " (constructeur par defaut) " << std::endl;
+    std::cout << "Pixel::Pixel() " << p.get_g() << " (constructeur par defaut) " << std::endl;
+    std::cout << "Pixel::Pixel() " << p.get_b() << " (constructeur par defaut) " << std::endl;
+
+    p.set_r(1);
+    p.set_g(2);
+    p.set_b(3);
+
+    std::cout << "Pixel::Pixel() " << p.get_r() << " (après set) " << std::endl;
+    std::cout << "Pixel::Pixel() " << p.get_g() << " (après set) " << std::endl;
+    std::cout << "Pixel::Pixel() " << p.get_b() << " (après set) " << std::endl;
+    return 0;
+}
