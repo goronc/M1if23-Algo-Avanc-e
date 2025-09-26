@@ -50,6 +50,10 @@ class Image{
             }
         }
 
+        ~Image(){
+            delete tab;
+        }
+
         Pixel get_val(int l,int h){
             return tab[h][l];
         };
